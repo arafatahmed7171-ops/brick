@@ -2,23 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Brick Phone 3D Impact</title>
-<meta name="claude:search" content="A 3D animation where a retro brick-style mobile phone drops, cracks the floor and survives. Set the drop height, turn on slow motion, and drag to rotate the view. Dark scene with a glowing green screen.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Breaker 3D</title>
+<meta name="claude:search" content="A 3D side-scrolling plane shooting game. Fly, shoot drones and jets, collect power-ups and beat a boss at the end of each level. Sunset sky with mountains. Plays with keyboard or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="scene" aria-label="3D phone drop. Drag to rotate the view."></canvas>
-<header>
-  <h1>BRICK IMPACT</h1>
-  <p>Drop it. The floor takes the damage.</p>
-</header>
-<div id="readout" aria-live="polite">Ready</div>
-<div id="controls">
-  <label>Height <input id="height" type="range" min="4" max="30" value="14"><output id="heightOut">14 m</output></label>
-  <label class="check"><input id="slow" type="checkbox"> Slow motion</label>
-  <label class="check"><input id="sound" type="checkbox" checked> Sound</label>
-  <button id="drop" type="button">Drop again</button>
+<canvas id="scene" aria-label="Sky Breaker game"></canvas>
+<div id="hud">
+  <div>Score <b id="score">0</b></div>
+  <div>Level <b id="level">1</b></div>
+  <div id="hp" aria-label="Health"></div>
+</div>
+<div id="bossbar" hidden><span>BOSS</span><i><em id="bossfill"></em></i></div>
+<div id="tools">
+  <button id="pause" type="button">Pause</button>
+  <button id="mute" type="button">Sound on</button>
+</div>
+<button id="bomb" type="button">Bomb <b id="bombs">2</b></button>
+<div id="banner" aria-live="polite"></div>
+<div id="menu">
+  <h1>SKY BREAKER</h1>
+  <p id="message">Break through the enemy fleet. Each level ends with a boss.</p>
+  <button id="start" type="button">Take off</button>
+  <p class="help">Move: arrows or WASD · Fire: hold Space · Bomb: B · Pause: P<br>Touch: drag to fly, firing is automatic. Turn your phone sideways.</p>
+  <p class="help">Best score: <span id="best">0</span></p>
 </div>
 <script type="module" src="script.js"></script>
 </body>
